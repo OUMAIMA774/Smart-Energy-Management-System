@@ -1,0 +1,11 @@
+# Bootstrap configuration (loaded before application.yml)
+spring:
+  application:
+    name: config-service
+  
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+# Encryption configuration (must be in bootstrap.yml)
+encrypt:
+  key: ${ENCRYPT_KEY:mysecretkey1234567890123456}

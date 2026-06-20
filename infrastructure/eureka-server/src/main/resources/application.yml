@@ -1,0 +1,66 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+  
+  # Security credentials for Eureka dashboard
+  security:
+    user:
+      name: admin
+      password: admin123
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  
+  client:
+    # This instance is the Eureka server itself, so it shouldn't register with itself
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  
+  server:
+    # Disable self-preservation mode in development
+    # In production, set to true for better resilience
+    enable-self-preservation: false
+    
+    # How often to check for expired leases
+    eviction-interval-timer-in-ms: 4000
+    
+    # Response cache update interval
+    response-cache-update-interval-ms: 5000
+    
+    # Expected heartbeat interval from clients
+    expected-client-renewal-interval-seconds: 30
+
+# Actuator endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    org.example.eureka: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/eureka-server.log
+    max-size: 10MB
+    max-history: 30

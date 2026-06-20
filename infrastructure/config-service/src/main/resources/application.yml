@@ -1,0 +1,96 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+  
+  # Security credentials for Config Service
+  security:
+    user:
+      name: configuser
+      password: configpass
+  
+  # Cloud Config Server configuration
+  cloud:
+    bus:
+      enabled: false  # Disable Spring Cloud Bus
+    config:
+      server:
+        git:
+          # Git repository URI (local file system for development)
+          uri: file:///config-repo
+          # For remote Git repository, use:
+          # uri: https://github.com/your-org/config-repo.git
+          # username: ${GIT_USERNAME}
+          # password: ${GIT_PASSWORD}
+          
+          # Default branch
+          default-label: main
+          
+          # Clone repository on startup
+          clone-on-start: true
+          
+          # Search paths for configuration files
+          search-paths:
+            - '{application}'
+            - '{application}/{profile}'
+          
+          # Force pull from remote on every request (disable caching)
+          force-pull: false
+          
+          # Timeout for Git operations
+          timeout: 10
+        
+        # Enable encryption/decryption endpoints
+        encrypt:
+          enabled: true
+        
+        # Health check configuration
+        health:
+          enabled: true
+
+# Eureka Client configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:admin123@eureka-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    hostname: config-service
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+# Encryption key (symmetric)
+# For production, use asymmetric encryption with RSA key pair
+encrypt:
+  key: ${ENCRYPT_KEY:mysecretkey1234567890123456}
+
+# Actuator endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,refresh,env
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: DEBUG
+    org.example.config: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/config-service.log
+    max-size: 10MB
+    max-history: 30

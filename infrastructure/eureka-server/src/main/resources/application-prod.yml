@@ -1,0 +1,29 @@
+# Production environment configuration
+server:
+  port: ${EUREKA_SERVER_PORT:8761}
+
+spring:
+  security:
+    user:
+      name: ${EUREKA_USERNAME:admin}
+      password: ${EUREKA_PASSWORD}
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME:eureka-server}
+    prefer-ip-address: true
+  
+  server:
+    # Enable self-preservation in production for better resilience
+    enable-self-preservation: true
+    eviction-interval-timer-in-ms: 60000
+    response-cache-update-interval-ms: 30000
+
+logging:
+  level:
+    root: WARN
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    org.example.eureka: INFO
+  file:
+    name: /var/log/sems/eureka-server.log

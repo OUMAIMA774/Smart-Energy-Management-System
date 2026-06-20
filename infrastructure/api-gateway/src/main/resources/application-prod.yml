@@ -1,0 +1,30 @@
+# Production environment configuration
+server:
+  port: ${GATEWAY_PORT:8080}
+
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://eureka-server:8761/eureka/}
+  instance:
+    hostname: ${GATEWAY_HOSTNAME:api-gateway}
+    prefer-ip-address: true
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+logging:
+  level:
+    root: WARN
+    org.springframework.cloud.gateway: INFO
+    org.example.gateway: INFO
+  file:
+    name: /var/log/sems/api-gateway.log

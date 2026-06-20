@@ -1,0 +1,19 @@
+# Bootstrap configuration (loaded before application.yml)
+spring:
+  application:
+    name: api-gateway
+  
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  
+  cloud:
+    config:
+      uri: ${CONFIG_SERVER_URI:http://localhost:8888}
+      username: ${CONFIG_USERNAME:configuser}
+      password: ${CONFIG_PASSWORD:configpass}
+      fail-fast: false
+      retry:
+        max-attempts: 6
+        initial-interval: 1000
+        multiplier: 1.1
+        max-interval: 2000

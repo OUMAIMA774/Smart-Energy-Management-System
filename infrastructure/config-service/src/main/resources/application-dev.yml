@@ -1,0 +1,25 @@
+# Development environment configuration
+server:
+  port: 8888
+
+spring:
+  cloud:
+    bus:
+      enabled: false  # Disable Spring Cloud Bus
+    config:
+      server:
+        git:
+          # Use local config-repo for development (mounted volume in Docker)
+          uri: file:///config-repo
+          force-pull: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:admin123@eureka-server:8761/eureka/
+
+logging:
+  level:
+    root: INFO
+    org.springframework.cloud.config: DEBUG
+    org.example.config: DEBUG
